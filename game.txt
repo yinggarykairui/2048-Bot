@@ -1,0 +1,35 @@
+Usage:
+This code implements a complete 2048 game using Python's built‑in
+``tkinter`` GUI toolkit. It also contains an AI player that can take over
+and play the game automatically using a simple expectimax search with a
+heuristic evaluation function. The user can toggle between manual play
+and automatic play at any time by pressing the "A" key. Manual moves
+are performed using the arrow keys if the user wants to play.
+
+To use, run the script directly to launch the game window. Press "A" to
+toggle between manual play and automatic play, and Press "N" to reset
+the board for a new game.
+___________________________________________________________________________
+
+Implementation:
+
+The algorithm the AI uses a weighted sum of several simple heuristics:
+#1: Number of Empty Cells
+    - A board with more space has more room to generate tiles so the game
+    will usually last longer.
+#2: Monotonicity 
+    - A board is more "monotonic" when values in each row or column 
+    are in decreasing order, meaning the largest tile will sit in the corner,
+    and the optimal placement of the second largest tile will sit adjacent 
+    to the first in the same row/column. 
+#3: Smoothness
+    - Tiles of similar value should be placed adjacent to one another which
+    makes the tiles easier to merge. 
+#4: Weighted Matrix 
+    - A static weight heuristic encourages the Ai to accumulate of larger values
+    in a chosen corner. The weight matrix heuristic multiplies each tile's value 
+    by a position dependent "weight" and sums the result.
+
+The algorithm here is inspired by the monotonicity scorer described in Algorithm 
+2 of Kohler et al.
+___________________________________________________________________________
